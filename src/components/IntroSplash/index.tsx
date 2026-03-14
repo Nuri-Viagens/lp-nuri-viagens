@@ -2,7 +2,7 @@
 
 import styled from '@emotion/styled';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 type IntroFrame = {
     id: string;
@@ -60,9 +60,22 @@ const IntroOverlay = styled(motion.div)`
 export function IntroSplash() {
     const [isVisible, setIsVisible] = useState(true);
     const [frameIndex, setFrameIndex] = useState(0);
+    const scrollYRef = useRef(0);
 
     useEffect(() => {
+        scrollYRef.current = window.scrollY;
+        document.body.style.position = 'fixed';
+        document.body.style.top = `-${scrollYRef.current}px`;
+        document.body.style.width = '100%';
         document.body.style.overflow = 'hidden';
+
+        const unlock = () => {
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            document.body.style.overflow = '';
+            window.scrollTo(0, scrollYRef.current);
+        };
 
         const frameInterval = window.setInterval(() => {
             setFrameIndex((previousIndex) => {
@@ -76,13 +89,13 @@ export function IntroSplash() {
 
         const hideTimeout = window.setTimeout(() => {
             setIsVisible(false);
-            document.body.style.overflow = '';
+            unlock();
         }, INTRO_TOTAL_DURATION_MS);
 
         return () => {
             window.clearInterval(frameInterval);
             window.clearTimeout(hideTimeout);
-            document.body.style.overflow = '';
+            unlock();
         };
     }, []);
 

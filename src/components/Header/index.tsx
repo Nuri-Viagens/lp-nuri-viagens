@@ -467,6 +467,7 @@ export function Header() {
     const contactBtnRef = useRef<HTMLButtonElement>(null);
     const sidebarContactBtnRef = useRef<HTMLButtonElement>(null);
     const isAnimatingRef = useRef(false);
+    const scrollYRef = useRef(0);
 
     const { ArrowIcon } = config;
 
@@ -852,12 +853,27 @@ export function Header() {
         window.addEventListener('resize', updateHeaderHeight);
         return () => {
             window.removeEventListener('resize', updateHeaderHeight);
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
             document.body.style.overflow = '';
         };
     }, []);
 
     useEffect(() => {
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+        if (isOpen) {
+            scrollYRef.current = window.scrollY;
+            document.body.style.position = 'fixed';
+            document.body.style.top = `-${scrollYRef.current}px`;
+            document.body.style.width = '100%';
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.position = '';
+            document.body.style.top = '';
+            document.body.style.width = '';
+            document.body.style.overflow = '';
+            window.scrollTo(0, scrollYRef.current);
+        }
     }, [isOpen]);
 
     return (

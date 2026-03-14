@@ -13,6 +13,18 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
 
+        const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+        if (isTouchDevice) {
+            const onNativeScroll = () => { ScrollTrigger.update(); };
+            window.addEventListener('scroll', onNativeScroll, { passive: true });
+            const refreshTrigger = window.setTimeout(() => { ScrollTrigger.refresh(); }, 120);
+            return () => {
+                window.clearTimeout(refreshTrigger);
+                window.removeEventListener('scroll', onNativeScroll);
+            };
+        }
+
         const lenis = new Lenis({
             autoRaf: false,
             smoothWheel: true,
