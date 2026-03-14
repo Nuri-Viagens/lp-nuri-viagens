@@ -1,0 +1,118 @@
+/* Modern CSS Reset */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 2. Remove default margin and padding */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* 3. iOS/iPhone specific resets and behavior */
+html {
+    -webkit-text-size-adjust: 100%;
+    /* Prevent font scaling in landscape */
+    -webkit-tap-highlight-color: transparent;
+    /* Remove tap highlight on iOS */
+    touch-action: manipulation;
+    /* Disable double-tap to zoom */
+}
+
+/* 4. Allow percentage-based heights in the application */
+html,
+body {
+    height: 100%;
+}
+
+/* 5. Improve typography and OS-level resets */
+body {
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 6. Form elements reset (Crucial for iOS/Safari default styling) */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+    /* Prevents iOS rounded corners */
+    border: none;
+    background: transparent;
+    outline: none;
+}
+
+/* Ensure textarea isn't horizontally scalable */
+textarea {
+    resize: vertical;
+}
+
+/* 7. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+span,
+a {
+    overflow-wrap: break-word;
+}
+
+/* 8. Media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* 9. Reset lists */
+ul,
+ol {
+    list-style: none;
+}
+
+/* 10. Links reset */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* 11. Buttons reset */
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* 12. Create a root stacking context and set accessible hide class */
+#root,
+#__next {
+    isolation: isolate;
+}
+
+/* Removed specific touch outline on interactive elements */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+}

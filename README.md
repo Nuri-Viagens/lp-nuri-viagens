@@ -16,6 +16,24 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Instagram real no Footer
+
+O projeto agora suporta posts reais do Instagram no footer via rota server-side em `src/app/api/instagram/route.ts`.
+
+Crie um arquivo `.env.local` na raiz com:
+
+```env
+INSTAGRAM_ACCESS_TOKEN=seu_token_de_longo_prazo
+# Opcional (necessario para conta Business no Graph API do Facebook)
+INSTAGRAM_USER_ID=seu_instagram_user_id
+```
+
+Notas:
+
+- Sem token configurado, o footer usa imagens locais de fallback automaticamente.
+- O token nunca vai para o navegador; apenas a rota do servidor consome a API do Instagram.
+- A rota aplica cache/revalidate para evitar excesso de chamadas.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
