@@ -32,7 +32,7 @@ type PackageCardData = {
 const PACKAGES_DATA: PackageCardData[] = [
     {
         id: 'vip-plus',
-        imageSrc: '/Viplus.png',
+        imageSrc: '/seul.png',
         imageAlt: 'Paisagem da Coreia do Sul para o pacote Vip Plus',
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
@@ -62,7 +62,7 @@ const PACKAGES_DATA: PackageCardData[] = [
     },
     {
         id: 'black-solo',
-        imageSrc: '/Blacksolo.png',
+        imageSrc: '/busan.png',
         imageAlt: 'Paisagem da Coreia do Sul para o pacote Black Solo',
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
@@ -92,7 +92,7 @@ const PACKAGES_DATA: PackageCardData[] = [
     },
     {
         id: 'plus-solo',
-        imageSrc: '/Plussolo.png',
+        imageSrc: '/ilha de nami.png',
         imageAlt: 'Paisagem da Coreia do Sul para o pacote Plus Solo',
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
@@ -122,7 +122,7 @@ const PACKAGES_DATA: PackageCardData[] = [
     },
     {
         id: 'vip-black',
-        imageSrc: '/Vipblack.png',
+        imageSrc: '/jeju.png',
         imageAlt: 'Paisagem urbana da Coreia do Sul para o pacote Vip Black',
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
@@ -151,34 +151,33 @@ const PACKAGES_DATA: PackageCardData[] = [
         ctaText: 'ESCOLHER PACOTE',
     },
     {
-        id: 'fan-meeting',
-        imageSrc: '/FanMetting.png',
-        imageAlt: 'Paisagem urbana para o pacote Fan Meeting em São Paulo',
+        id: 'assinatura-vip',
+        imageSrc: '/Assinaturavip.png',
+        imageAlt: 'Paisagem para a assinatura vip da Nuri Viagens',
         availabilityIcon: <CheckIcon weight="regular" />,
-        availabilityText: 'ESGOTANDO',
-        installmentCount: 3,
-        installmentValue: '233,33',
-        citiesText: 'Seul, Busan e Jeju',
-        dateText: '2 Noites',
+        availabilityText: 'DISPONÍVEL',
+        pricePrefix: 'A partir de:',
+        installmentCount: 48,
+        installmentValue: '375,00',
+        citiesText: 'Necessário verificar',
+        dateText: 'máx. 14 noites',
         packageTitle: (
             <>
-                <strong>Pacote Fan Meeting</strong> - São Paulo
+                <strong>Assinatura Vip</strong>
+                <span> - Prazos maiores, parcelas menores</span>
             </>
         ),
-        qualities: [
-            { id: 'fan-meeting-q1', icon: <CalendarCheckIcon />, text: '2 Noites' },
-            { id: 'fan-meeting-q2', icon: <MapTrifoldIcon />, text: 'Ônibus ida e volta' },
-            { id: 'fan-meeting-q3', icon: <UserCircleCheckIcon />, text: 'Passeio guiado' },
-            { id: 'fan-meeting-q4', icon: <CreditCardIcon />, text: 'Kit lanche (ida)' },
-            { id: 'fan-meeting-q5', icon: <MapTrifoldIcon />, text: 'Sorteios de brindes' },
-            { id: 'fan-meeting-q6', icon: <CalendarCheckIcon />, text: 'Hotel 1 diária e meia' },
-            { id: 'fan-meeting-q7', icon: <UserCircleCheckIcon />, text: 'Água liberada no ônibus' },
-            { id: 'fan-meeting-q8', icon: <MapTrifoldIcon />, text: 'Pulseiras de descontos' },
-            { id: 'fan-meeting-q9', icon: <CalendarCheckIcon />, text: 'Café da manhã' },
-            { id: 'fan-meeting-q10', icon: <AirplaneIcon />, text: '2 horas de karaokê' },
+        qualities: [],
+        installmentOptions: [
+            { id: 'assessoria-plan-1', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '542,00' },
+            { id: 'assessoria-plan-2', label: 'Pacote Vip Plus', installmentCount: 48, installmentValue: '417,00' },
+            { id: 'assessoria-plan-3', label: 'Pacote Black Solo', installmentCount: 48, installmentValue: '417,00' },
+            { id: 'assessoria-plan-4', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '375,00' },
         ],
-        ctaIcon: <AirplaneTiltIcon weight="regular" />,
-        ctaText: 'ESCOLHER PACOTE',
+        ctaIcon: <SketchLogoIcon weight="regular" />,
+        ctaText: 'ESCOLHER ASSINATURA',
+        variant: 'dark',
+        layout: 'subscription',
     },
     {
         id: 'assessoria-vip',
@@ -212,33 +211,34 @@ const PACKAGES_DATA: PackageCardData[] = [
         variant: 'dark',
     },
     {
-        id: 'assinatura-vip',
-        imageSrc: '/Assinaturavip.png',
-        imageAlt: 'Paisagem para a assinatura vip da Nuri Viagens',
+        id: 'fan-meeting',
+        imageSrc: '/FanMetting.png',
+        imageAlt: 'Paisagem urbana para o pacote Fan Meeting em São Paulo',
         availabilityIcon: <CheckIcon weight="regular" />,
-        availabilityText: 'DISPONÍVEL',
-        pricePrefix: 'A partir de:',
-        installmentCount: 48,
-        installmentValue: '375,00',
-        citiesText: 'Necessário verificar',
-        dateText: 'máx. 14 noites',
+        availabilityText: 'ESGOTANDO',
+        installmentCount: 3,
+        installmentValue: '233,33',
+        citiesText: 'Liberdade, Bom Retiro e Av. Paulista',
+        dateText: '2 Noites',
         packageTitle: (
             <>
-                <strong>Assinatura Vip</strong>
-                <span> - Prazos maiores, parcelas menores</span>
+                <strong>Pacote Fan Meeting</strong> - São Paulo
             </>
         ),
-        qualities: [],
-        installmentOptions: [
-            { id: 'assessoria-plan-1', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '542,00' },
-            { id: 'assessoria-plan-2', label: 'Pacote Vip Plus', installmentCount: 48, installmentValue: '417,00' },
-            { id: 'assessoria-plan-3', label: 'Pacote Black Solo', installmentCount: 48, installmentValue: '417,00' },
-            { id: 'assessoria-plan-4', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '375,00' },
+        qualities: [
+            { id: 'fan-meeting-q1', icon: <CalendarCheckIcon />, text: '2 Noites' },
+            { id: 'fan-meeting-q2', icon: <MapTrifoldIcon />, text: 'Ônibus ida e volta' },
+            { id: 'fan-meeting-q3', icon: <UserCircleCheckIcon />, text: 'Passeio guiado' },
+            { id: 'fan-meeting-q4', icon: <CreditCardIcon />, text: 'Kit lanche (ida)' },
+            { id: 'fan-meeting-q5', icon: <MapTrifoldIcon />, text: 'Sorteios de brindes' },
+            { id: 'fan-meeting-q6', icon: <CalendarCheckIcon />, text: 'Hotel 1 diária e meia' },
+            { id: 'fan-meeting-q7', icon: <UserCircleCheckIcon />, text: 'Água liberada no ônibus' },
+            { id: 'fan-meeting-q8', icon: <MapTrifoldIcon />, text: 'Pulseiras de descontos' },
+            { id: 'fan-meeting-q9', icon: <CalendarCheckIcon />, text: 'Café da manhã' },
+            { id: 'fan-meeting-q10', icon: <AirplaneIcon />, text: '2 horas de karaokê' },
         ],
-        ctaIcon: <SketchLogoIcon weight="regular" />,
-        ctaText: 'ESCOLHER ASSINATURA',
-        variant: 'dark',
-        layout: 'subscription',
+        ctaIcon: <AirplaneTiltIcon weight="regular" />,
+        ctaText: 'ESCOLHER PACOTE',
     },
 ];
 
@@ -249,9 +249,9 @@ const PACKAGE_WHATSAPP_TITLES: Record<string, string> = {
     'vip-plus': 'Pacote Vip Plus - Coreia do Sul 10 Noites',
     'black-solo': 'Pacote Black Solo - Coreia do Sul 14 Dias',
     'plus-solo': 'Pacote Plus Solo - Coreia do Sul 10 Noites',
-    'fan-meeting': 'Pacote Fan Meeting - São Paulo',
-    'assessoria-vip': 'Assessoria Vip - Nuri Viagens',
     'assinatura-vip': 'Assinatura Vip - Nuri Viagens',
+    'assessoria-vip': 'Assessoria Vip - Nuri Viagens',
+    'fan-meeting': 'Pacote Fan Meeting - São Paulo',
 };
 
 const ORDERED_PACKAGES: PackageCardData[] = PACKAGE_SEQUENCE

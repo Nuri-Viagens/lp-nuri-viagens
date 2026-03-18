@@ -289,7 +289,7 @@ const TestimonialsContainer = styled.section`
         &-button {
             padding: 14px 22px;
             border-radius: 999px;
-            background-color: var(--color-bg-dark);
+            background-color: var(--color-primary);
             color: var(--color-white);
             font-family: var(--font-urbanist);
             border: none;

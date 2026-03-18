@@ -8,20 +8,30 @@ type CardPackageLayout = 'default' | 'subscription';
 
 const CardPackageContainer = styled.div<{ $variant: CardPackageVariant; $layout: CardPackageLayout }>`
 	&.card-package {
-    --card-bg: ${({ $variant }) => ($variant === 'dark' ? '#1f2023' : 'var(--color-bg-light)')};
-    --card-title-color: ${({ $variant }) => ($variant === 'dark' ? 'var(--color-white)' : 'var(--color-black)')};
-    --card-muted-text: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.72)' : 'var(--color-gray-dark)')};
-    --card-meta-main-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.95)' : 'var(--color-bg-dark)')};
-    --card-meta-main-color: ${({ $variant }) => ($variant === 'dark' ? '#141414' : 'var(--color-white)')};
-    --card-quality-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.12)' : '#F2CBCF20')};
-    --card-quality-color: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.88)' : 'var(--color-gray-dark)')};
-    --card-quality-icon: ${({ $variant }) => ($variant === 'dark' ? 'var(--color-primary-light)' : 'var(--color-primary)')};
-    --card-divider: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.2)' : 'rgba(5, 5, 5, 0.16)')};
-    --card-cta-bg: ${({ $variant }) => ($variant === 'dark' ? 'var(--color-white)' : 'var(--color-black)')};
-    --card-cta-color: ${({ $variant }) => ($variant === 'dark' ? '#1a1a1a' : 'var(--color-white)')};
-    --card-tooltip-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.98)' : 'rgba(15, 15, 15, 0.96)')};
-    --card-tooltip-color: ${({ $variant }) => ($variant === 'dark' ? '#151515' : 'var(--color-white)')};
-    --card-outline: ${({ $layout }) => ($layout === 'subscription' ? 'rgba(242, 203, 207, 0.78)' : 'transparent')};
+    --card-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.98)' : 'var(--color-bg-light)')};
+    --card-title-color: ${({ $variant }) => ($variant === 'dark' ? '#3f1f2f' : 'var(--color-black)')};
+    --card-muted-text: ${({ $variant }) => ($variant === 'dark' ? 'rgba(63, 31, 47, 0.8)' : 'var(--color-gray-dark)')};
+    --card-meta-main-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(224, 135, 171, 0.2)' : 'var(--color-bg-dark)')};
+    --card-meta-main-color: ${({ $variant }) => ($variant === 'dark' ? '#4a2236' : 'var(--color-white)')};
+    --card-quality-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.94)' : '#F2CBCF20')};
+    --card-quality-color: ${({ $variant }) => ($variant === 'dark' ? '#4a2236' : 'var(--color-gray-dark)')};
+    --card-quality-icon: ${({ $variant }) => ($variant === 'dark' ? 'var(--color-primary)' : 'var(--color-primary)')};
+    --card-divider: ${({ $variant }) => ($variant === 'dark' ? 'rgba(224, 135, 171, 0.28)' : 'rgba(5, 5, 5, 0.16)')};
+    --card-cta-bg: ${({ $variant }) => ($variant === 'dark' ? 'var(--color-primary)' : 'var(--color-primary)')};
+    --card-cta-color: ${({ $variant }) => ($variant === 'dark' ? 'var(--color-white)' : 'var(--color-white)')};
+    --card-price-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.96)' : 'var(--color-bg-dark)')};
+    --card-price-color: ${({ $variant }) => ($variant === 'dark' ? '#3f1f2f' : 'var(--color-white)')};
+    --card-price-border: ${({ $variant }) => ($variant === 'dark' ? 'rgba(224, 135, 171, 0.42)' : 'transparent')};
+    --card-tooltip-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(56, 24, 39, 0.96)' : 'rgba(15, 15, 15, 0.96)')};
+    --card-tooltip-color: ${({ $variant }) => ($variant === 'dark' ? 'var(--color-white)' : 'var(--color-white)')};
+    --card-plan-border: ${({ $variant }) => ($variant === 'dark' ? 'rgba(224, 135, 171, 0.38)' : 'rgba(251, 251, 251, 0.28)')};
+    --card-plan-color: ${({ $variant }) => ($variant === 'dark' ? '#4a2236' : 'var(--color-white)')};
+    --card-plan-bg: ${({ $variant }) => ($variant === 'dark' ? 'rgba(251, 251, 251, 0.96)' : 'transparent')};
+    --card-subscription-meta-main: ${({ $variant }) => ($variant === 'dark' ? '#4a2236' : 'rgba(251, 251, 251, 0.92)')};
+    --card-subscription-meta-muted: ${({ $variant }) => ($variant === 'dark' ? 'rgba(74, 34, 54, 0.74)' : 'rgba(251, 251, 251, 0.46)')};
+    --card-subscription-title-muted: ${({ $variant }) => ($variant === 'dark' ? 'rgba(74, 34, 54, 0.68)' : 'rgba(251, 251, 251, 0.46)')};
+    --card-subscription-title-strong: ${({ $variant }) => ($variant === 'dark' ? '#4a2236' : 'var(--color-white)')};
+    --card-outline: ${({ $layout, $variant }) => ($variant === 'dark' ? 'rgba(224, 135, 171, 0.42)' : ($layout === 'subscription' ? 'rgba(242, 203, 207, 0.78)' : 'transparent'))};
 
         display: flex;
         align-items: stretch;
@@ -208,15 +218,16 @@ const CardPackageContainer = styled.div<{ $variant: CardPackageVariant; $layout:
                     align-items: center;
                     justify-content: center;
                     flex-direction: column;
-                    background-color: var(--color-bg-dark);
+                    background-color: var(--card-price-bg);
+                    border: 1px solid var(--card-price-border);
                     padding: 8px 12px;
                     border-radius: 18px 18px 12px 18px;
-                    color: var(--color-white);
+                    color: var(--card-price-color);
 
 					.card-package__price-prefix {
                         font-size: 12px;
                         font-weight: 500;
-                        color: var(--color-white);
+                        color: var(--card-price-color);
                         text-transform: uppercase;
                         letter-spacing: var(--letter-spacing-body);
 
@@ -228,7 +239,7 @@ const CardPackageContainer = styled.div<{ $variant: CardPackageVariant; $layout:
 					.card-package__price-value {
                         font-size: 32px;
                         font-weight: 600;
-                        color: var(--color-white);
+                        color: var(--card-price-color);
                         line-height: 100%;
 
                         @media (max-width: 768px) {
@@ -381,7 +392,8 @@ const CardPackageContainer = styled.div<{ $variant: CardPackageVariant; $layout:
 
                 .card-package__plan-item {
                     min-width: 0;
-                    border: 1px solid rgba(251, 251, 251, 0.28);
+                    border: 1px solid var(--card-plan-border);
+                    background-color: var(--card-plan-bg);
                     border-radius: 14px;
                     padding: 10px 8px 12px 8px;
                     display: flex;
@@ -390,7 +402,7 @@ const CardPackageContainer = styled.div<{ $variant: CardPackageVariant; $layout:
                     flex-direction: column;
                     text-align: center;
                     gap: 8px;
-                    color: var(--color-white);
+                    color: var(--card-plan-color);
 
                     .card-package__plan-label {
                         min-width: 0;
@@ -511,22 +523,22 @@ const CardPackageContainer = styled.div<{ $variant: CardPackageVariant; $layout:
                         padding: 0;
                         border-radius: 0;
                         background-color: transparent;
-                        color: rgba(251, 251, 251, 0.92);
+                        color: var(--card-subscription-meta-main);
                     }
 
                     &:nth-child(2) {
                         max-width: 52%;
-                        color: rgba(251, 251, 251, 0.46);
+                        color: var(--card-subscription-meta-muted);
                     }
                 }
             }
 
             .card-package__title {
-                color: rgba(251, 251, 251, 0.46);
+                color: var(--card-subscription-title-muted);
                 letter-spacing: calc(var(--letter-spacing-body) - 0.02em);
 
                 > strong {
-                    color: var(--color-white);
+                    color: var(--card-subscription-title-strong);
                     font-weight: 700;
                 }
 

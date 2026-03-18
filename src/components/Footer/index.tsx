@@ -32,13 +32,16 @@ const GALLERY_IMAGES: FooterGalleryItem[] = [
     { id: 'ig-3', src: '/ig-3.png', alt: 'Post do Instagram da Nuri Viagens 3', permalink: INSTAGRAM_URL },
     { id: 'ig-4', src: '/ig-4.png', alt: 'Post do Instagram da Nuri Viagens 4', permalink: INSTAGRAM_URL },
     { id: 'ig-5', src: '/ig-5.png', alt: 'Post do Instagram da Nuri Viagens 5', permalink: INSTAGRAM_URL },
-    { id: 'vip-black', src: '/Vipblack.png', alt: 'Pacote Vip Black da Nuri Viagens', permalink: INSTAGRAM_URL },
-    { id: 'vip-plus', src: '/Viplus.png', alt: 'Pacote Vip Plus da Nuri Viagens', permalink: INSTAGRAM_URL },
-    { id: 'black-solo', src: '/Blacksolo.png', alt: 'Pacote Black Solo da Nuri Viagens', permalink: INSTAGRAM_URL },
-    { id: 'plus-solo', src: '/Plussolo.png', alt: 'Pacote Plus Solo da Nuri Viagens', permalink: INSTAGRAM_URL },
-    { id: 'fan-meeting', src: '/FanMetting.png', alt: 'Pacote Fan Meeting da Nuri Viagens', permalink: INSTAGRAM_URL },
-    { id: 'assessoria-vip', src: '/AssessoriaVip.png', alt: 'Assessoria Vip da Nuri Viagens', permalink: INSTAGRAM_URL },
-    { id: 'assinatura-vip', src: '/Assinaturavip.png', alt: 'Assinatura Vip da Nuri Viagens', permalink: INSTAGRAM_URL },
+    { id: 'ig-6', src: '/ig-6.png', alt: 'Post do Instagram da Nuri Viagens 6', permalink: INSTAGRAM_URL },
+    { id: 'ig-7', src: '/ig-7.png', alt: 'Post do Instagram da Nuri Viagens 7', permalink: INSTAGRAM_URL },
+    { id: 'ig-8', src: '/ig-8.png', alt: 'Post do Instagram da Nuri Viagens 8', permalink: INSTAGRAM_URL },
+    { id: 'ig-9', src: '/ig-9.png', alt: 'Post do Instagram da Nuri Viagens 9', permalink: INSTAGRAM_URL },
+    { id: 'ig-10', src: '/ig-10.png', alt: 'Post do Instagram da Nuri Viagens 10', permalink: INSTAGRAM_URL },
+    { id: 'ig-11', src: '/ig-11.png', alt: 'Post do Instagram da Nuri Viagens 11', permalink: INSTAGRAM_URL },
+    { id: 'ig-12', src: '/ig-12.png', alt: 'Post do Instagram da Nuri Viagens 12', permalink: INSTAGRAM_URL },
+    { id: 'ig-13', src: '/ig-13.png', alt: 'Post do Instagram da Nuri Viagens 13', permalink: INSTAGRAM_URL },
+    { id: 'ig-14', src: '/ig-14.png', alt: 'Post do Instagram da Nuri Viagens 14', permalink: INSTAGRAM_URL },
+    { id: 'ig-15', src: '/ig-15.png', alt: 'Post do Instagram da Nuri Viagens 15', permalink: INSTAGRAM_URL },
 ];
 
 const ACTIVE_PACKAGES: FooterLinkItem[] = [
@@ -467,7 +470,7 @@ export function Footer() {
                     <img src="/logo-nuri-viagens-pink.svg" alt="Logo Nuri Viagens" className="footer__brand-logo" />
 
                     <p className="footer__brand-description">
-                        Nuri Viagens, a viagem que você sempre sonhou
+                        Transformando a fantasia dos Doramas em momentos reais!
                     </p>
 
                     <p className="footer__brand-social-title">Siga nossas redes sociais</p>

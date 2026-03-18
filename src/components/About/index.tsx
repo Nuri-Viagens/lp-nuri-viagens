@@ -78,7 +78,7 @@ const getCardTargetPoint = (
 /* ─── equipe ─── */
 const TEAM_MEMBERS = [
     { id: 1, name: 'Carol Cadete', role: 'CEO & Fundadora', image: '/carol-cadete.png' },
-    { id: 2, name: 'Juliana', role: 'Coordenadora de Viagens', image: '/juliana.png' },
+    { id: 2, name: 'Juliana Côrtes', role: 'Coordenadora de Viagens', image: '/juliana.png' },
     { id: 3, name: 'Sheila Goulart', role: 'Diretora Comercial', image: '/sheila-goulart.png' },
     { id: 4, name: 'Rayane Isidio', role: 'COO & Diretora de Operações', image: '/rayane-isidio.png' },
 ];
@@ -374,7 +374,7 @@ const AboutContainer = styled.section`
         &-button {
             padding: 14px 22px;
             border-radius: 999px;
-            background-color: var(--color-bg-dark);
+            background-color: var(--color-primary);
             color: var(--color-white);
             border: none;
             font-weight: 500;
@@ -678,7 +678,7 @@ export function About() {
                 </motion.div>
                 <motion.div variants={revealUp}>
                     <Text variant="body" className="about__content-description">
-                        Gente como você, que <strong>ama a cultura coreana</strong> e trabalha para que sua única
+                        Dorameira como você, que <strong>ama a cultura coreana</strong> e trabalha para que sua única
                         preocupação seja <strong>aproveitar o momento.</strong>
                     </Text>
                 </motion.div>

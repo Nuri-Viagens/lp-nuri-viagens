@@ -9,7 +9,7 @@ import { revealSoft, revealUp, sectionStagger } from "../animationPresets";
    ╚══════════════════════════════════════════════════════════════╝ */
 
 /* ─── Conteúdo ─── */
-const TITLE = "Sua viagem dos sonhos se torna real com a Nuri Viagens!";
+const TITLE = "Diversos roteiros um só objetivo: transformar a fantasia dos doramas em momentos reais.";
 const DESCRIPTION = "Diversos roteiros, um só objetivo: entregar a viagem perfeita para você viver o melhor do destino.";
 const BUTTON_TEXT = "Ver pacotes";
 const PACKAGES_SECTION_SELECTOR = "#pacotes";
@@ -157,7 +157,7 @@ const Container = styled.section`
             cursor: pointer;
             white-space: nowrap;
             border: none;
-            background-color: var(--color-bg-dark);
+            background-color: var(--color-primary);
             color: var(--color-white);
 
             & > svg {

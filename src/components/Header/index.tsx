@@ -5,7 +5,6 @@ import gsap from 'gsap';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { type ReactNode, useEffect, useRef, useState, type SVGProps } from 'react';
-import { openWhatsApp } from '@/utils/whatsapp';
 
 type NavItem = {
     name: string;
@@ -468,6 +467,8 @@ export function Header() {
     const sidebarContactBtnRef = useRef<HTMLButtonElement>(null);
     const isAnimatingRef = useRef(false);
     const scrollYRef = useRef(0);
+    const wasMenuOpenRef = useRef(false);
+    const pendingNavigationRef = useRef<string | null>(null);
 
     const { ArrowIcon } = config;
 
@@ -593,7 +594,7 @@ export function Header() {
 
         animateHeaderContactButtonState(true, 0.26);
         gsap.delayedCall(0.2, () => {
-            openWhatsApp();
+            handleNavigation(config.links.contactButton);
             animateHeaderContactButtonState(false, 0.32);
         });
     };
@@ -613,8 +614,8 @@ export function Header() {
 
         animateTextRevealState(sidebarContactBtnRef.current, true, 0.26);
         gsap.delayedCall(0.18, () => {
+            pendingNavigationRef.current = config.links.sidebarContact;
             closeMenu();
-            openWhatsApp();
         });
     };
 
@@ -627,6 +628,35 @@ export function Header() {
         document.documentElement.style.setProperty('--header-height', `${height}px`);
     };
 
+    const getHeaderOffset = () => {
+        const cssHeaderHeight = Number.parseFloat(
+            getComputedStyle(document.documentElement).getPropertyValue('--header-height'),
+        );
+        const measuredHeaderHeight = headerRef.current?.offsetHeight ?? 0;
+
+        return measuredHeaderHeight || cssHeaderHeight || 0;
+    };
+
+    const scrollToHashTarget = (href: string) => {
+        const target = document.querySelector<HTMLElement>(href);
+
+        if (!target) {
+            return;
+        }
+
+        const headerOffset = getHeaderOffset();
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset - 8;
+
+        window.scrollTo({
+            top: Math.max(targetTop, 0),
+            behavior: 'smooth',
+        });
+
+        if (window.location.hash !== href) {
+            window.history.replaceState(null, '', href);
+        }
+    };
+
     const handleNavigation = (href: string) => {
         if (href.startsWith('#')) {
             if (window.location.pathname !== '/') {
@@ -634,14 +664,7 @@ export function Header() {
                 return;
             }
 
-            const target = document.querySelector(href);
-            if (target instanceof HTMLElement) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-
-            if (window.location.hash !== href) {
-                window.history.replaceState(null, '', href);
-            }
+            scrollToHashTarget(href);
             return;
         }
 
@@ -804,8 +827,8 @@ export function Header() {
 
         const li = navItemsRef.current[index];
         if (!li) {
+            pendingNavigationRef.current = href;
             closeMenu();
-            handleNavigation(href);
             return;
         }
 
@@ -816,10 +839,10 @@ export function Header() {
                 isAnimatingRef.current = true;
             },
             onComplete: () => {
+                pendingNavigationRef.current = href;
                 setClosedVisualState();
                 setIsOpen(false);
                 isAnimatingRef.current = false;
-                handleNavigation(href);
             },
         });
 
@@ -867,13 +890,31 @@ export function Header() {
             document.body.style.top = `-${scrollYRef.current}px`;
             document.body.style.width = '100%';
             document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.position = '';
-            document.body.style.top = '';
-            document.body.style.width = '';
-            document.body.style.overflow = '';
-            window.scrollTo(0, scrollYRef.current);
+            wasMenuOpenRef.current = true;
+            return;
         }
+
+        if (!wasMenuOpenRef.current) {
+            return;
+        }
+
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.width = '';
+        document.body.style.overflow = '';
+        window.scrollTo(0, scrollYRef.current);
+        wasMenuOpenRef.current = false;
+
+        const pendingHref = pendingNavigationRef.current;
+        if (!pendingHref) {
+            return;
+        }
+
+        pendingNavigationRef.current = null;
+
+        requestAnimationFrame(() => {
+            handleNavigation(pendingHref);
+        });
     }, [isOpen]);
 
     return (
