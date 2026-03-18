@@ -61,7 +61,8 @@ const Container = styled.section`
     @media (max-width: 768px) {
         padding: 96px 0 0 0;
         width: 100%;
-        height: 98dvh;
+        min-height: 98dvh;
+        max-height: 106vh;
     }
 
     & .bg {
