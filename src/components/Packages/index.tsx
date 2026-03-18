@@ -212,7 +212,7 @@ const PACKAGES_DATA: PackageCardData[] = [
     },
     {
         id: 'fan-meeting',
-        imageSrc: '/FanMetting.png',
+        imageSrc: '/saopaulo.jpeg',
         imageAlt: 'Paisagem urbana para o pacote Fan Meeting em São Paulo',
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'ESGOTANDO',
@@ -242,7 +242,7 @@ const PACKAGES_DATA: PackageCardData[] = [
     },
 ];
 
-const PACKAGE_SEQUENCE = ['vip-black', 'vip-plus', 'black-solo', 'plus-solo', 'fan-meeting', 'assessoria-vip', 'assinatura-vip'] as const;
+const PACKAGE_SEQUENCE = ['vip-black', 'vip-plus', 'black-solo', 'plus-solo', 'assinatura-vip', 'assessoria-vip', 'fan-meeting'] as const;
 
 const PACKAGE_WHATSAPP_TITLES: Record<string, string> = {
     'vip-black': 'Pacote Vip Black - Coreia do Sul 14 Noites',
