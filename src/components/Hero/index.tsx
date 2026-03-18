@@ -250,7 +250,7 @@ const Container = styled.section`
 
                 @media (max-width: 768px) {
                     left: 5%;
-                    top: 65%;
+                    top: 75%;
                 }
             }
 
