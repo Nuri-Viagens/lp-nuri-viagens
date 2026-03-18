@@ -26,7 +26,6 @@ type TestimonialItem = {
 };
 
 const DEFAULT_REVIEW_IMAGE = '/open-graph.png';
-const DEFAULT_AVATAR_IMAGE = '/open-graph.png';
 const DEFAULT_LOCATION_FLAG = '/flag-br.svg';
 
 const BASE_TESTIMONIALS_DATA: TestimonialItem[] = [
@@ -191,17 +190,9 @@ const TESTIMONIAL_IMAGE_POOL = [
     '/depoimento-image-10.webp',
 ];
 
-const TESTIMONIAL_AVATAR_POOL = [
-    '/rayane-isidio.png',
-    '/juliana.png',
-    '/carol-cadete.png',
-    '/sheila-goulart.png',
-];
-
 const TESTIMONIALS_DATA: TestimonialItem[] = BASE_TESTIMONIALS_DATA.map((testimonial, index) => ({
     ...testimonial,
     coverImageSrc: TESTIMONIAL_IMAGE_POOL[index % TESTIMONIAL_IMAGE_POOL.length],
-    avatarSrc: testimonial.avatarSrc ?? TESTIMONIAL_AVATAR_POOL[index % TESTIMONIAL_AVATAR_POOL.length],
 }));
 
 const TestimonialsContainer = styled.section`
@@ -427,14 +418,28 @@ const TestimonialsContainer = styled.section`
                 width: 42px;
                 height: 42px;
                 border-radius: 999px;
-                object-fit: cover;
-                object-position: center;
                 flex-shrink: 0;
-                background: #e4dbe1;
+                background: var(--color-primary);
+                border: 1px solid rgba(251, 251, 251, 0.86);
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 6px 16px rgba(224, 135, 171, 0.35);
+
+                &-logo {
+                    width: 26px;
+                    height: 26px;
+                    object-fit: contain;
+                }
 
                 @media (max-width: 768px) {
                     width: 36px;
                     height: 36px;
+
+                    &-logo {
+                        width: 22px;
+                        height: 22px;
+                    }
                 }
             }
 
@@ -734,12 +739,18 @@ export function Testimonials() {
 
                                         <footer className="testimonial-card__footer">
                                             <div className="testimonial-card__author">
-                                                <img
-                                                    src={testimonial.avatarSrc ?? DEFAULT_AVATAR_IMAGE}
-                                                    alt={`Avatar de ${testimonial.author}`}
+                                                <span
                                                     className="testimonial-card__author-avatar"
-                                                    onError={(event) => handleImageFallback(event, DEFAULT_AVATAR_IMAGE)}
-                                                />
+                                                    role="img"
+                                                    aria-label={`Sem foto de perfil de ${testimonial.author}`}
+                                                >
+                                                    <img
+                                                        src="/logo-nuri-viagens-white.svg"
+                                                        alt=""
+                                                        className="testimonial-card__author-avatar-logo"
+                                                        aria-hidden="true"
+                                                    />
+                                                </span>
 
                                                 <div className="testimonial-card__author-texts">
                                                     <span className="testimonial-card__author-name">{testimonial.author}</span>

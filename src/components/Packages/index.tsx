@@ -92,7 +92,7 @@ const PACKAGES_DATA: PackageCardData[] = [
     },
     {
         id: 'plus-solo',
-        imageSrc: '/ilha de nami.png',
+        imageSrc: '/ilha-de-nami.jpeg',
         imageAlt: 'Paisagem da Coreia do Sul para o pacote Plus Solo',
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
@@ -172,7 +172,7 @@ const PACKAGES_DATA: PackageCardData[] = [
             { id: 'assessoria-plan-1', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '542,00' },
             { id: 'assessoria-plan-2', label: 'Pacote Vip Plus', installmentCount: 48, installmentValue: '417,00' },
             { id: 'assessoria-plan-3', label: 'Pacote Black Solo', installmentCount: 48, installmentValue: '417,00' },
-            { id: 'assessoria-plan-4', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '375,00' },
+            { id: 'assessoria-plan-4', label: 'Pacote Plus Solo', installmentCount: 48, installmentValue: '375,00' },
         ],
         ctaIcon: <SketchLogoIcon weight="regular" />,
         ctaText: 'ESCOLHER ASSINATURA',
