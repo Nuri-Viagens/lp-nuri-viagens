@@ -37,7 +37,7 @@ const PACKAGES_DATA: PackageCardData[] = [
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
         installmentCount: 24,
-        installmentValue: '916,00',
+        installmentValue: '1083,33',
         citiesText: 'Seul, Busan e Ilha de Nami',
         dateText: '10 Noites',
         packageTitle: (
@@ -67,7 +67,7 @@ const PACKAGES_DATA: PackageCardData[] = [
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
         installmentCount: 24,
-        installmentValue: '916,00',
+        installmentValue: '1083,33',
         citiesText: 'Seul, Busan e Jeju',
         dateText: '14 Noites',
         packageTitle: (
@@ -97,7 +97,7 @@ const PACKAGES_DATA: PackageCardData[] = [
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
         installmentCount: 24,
-        installmentValue: '750,00',
+        installmentValue: '1000,00',
         citiesText: 'Seul, Busan e Ilha de Nami',
         dateText: '10 Noites',
         packageTitle: (
@@ -127,7 +127,7 @@ const PACKAGES_DATA: PackageCardData[] = [
         availabilityIcon: <CheckIcon weight="regular" />,
         availabilityText: 'DISPONÍVEL',
         installmentCount: 24,
-        installmentValue: '1166,00',
+        installmentValue: '1166,66',
         citiesText: 'Seul, Busan e Jeju',
         dateText: '14 Noites',
         packageTitle: (
@@ -158,7 +158,7 @@ const PACKAGES_DATA: PackageCardData[] = [
         availabilityText: 'DISPONÍVEL',
         pricePrefix: 'A partir de:',
         installmentCount: 48,
-        installmentValue: '375,00',
+        installmentValue: '541,66',
         citiesText: 'Necessário verificar',
         dateText: 'máx. 14 noites',
         packageTitle: (
@@ -169,10 +169,10 @@ const PACKAGES_DATA: PackageCardData[] = [
         ),
         qualities: [],
         installmentOptions: [
-            { id: 'assessoria-plan-1', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '542,00' },
-            { id: 'assessoria-plan-2', label: 'Pacote Vip Plus', installmentCount: 48, installmentValue: '417,00' },
-            { id: 'assessoria-plan-3', label: 'Pacote Black Solo', installmentCount: 48, installmentValue: '417,00' },
-            { id: 'assessoria-plan-4', label: 'Pacote Plus Solo', installmentCount: 48, installmentValue: '375,00' },
+            { id: 'assessoria-plan-1', label: 'Pacote Vip Black', installmentCount: 48, installmentValue: '625,00' },
+            { id: 'assessoria-plan-2', label: 'Pacote Vip Plus', installmentCount: 48, installmentValue: '583,33' },
+            { id: 'assessoria-plan-3', label: 'Pacote Black Solo', installmentCount: 48, installmentValue: '583,33' },
+            { id: 'assessoria-plan-4', label: 'Pacote Plus Solo', installmentCount: 48, installmentValue: '541,66' },
         ],
         ctaIcon: <SketchLogoIcon weight="regular" />,
         ctaText: 'ESCOLHER ASSINATURA',
